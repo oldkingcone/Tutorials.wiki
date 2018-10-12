@@ -1,0 +1,1 @@
+** I am not responsible for any damages you may or may not cause as a result of this. You are your own person, and make your own decisions. This is for general security while on the internets. Do NOT be an idiot, do NOT do things that will get you in trouble. This whole wiki is for educational purposes only. **
