@@ -140,6 +140,7 @@ This is where Lynx comes in, Lynx is a text based browser, there are no pretty i
 Added point of security, these scripts:
 
 ```bash
+# save this file as my_security
 #!/bin/bash
 $tou= $(touch ~/curious_ip; chmod +600 ~/curious_ip)
 $touc= $(touch ~/white_list; chmod +600 ~/white_list)
@@ -156,6 +157,8 @@ $scan
 
 
 ```bash
+# save this file as ip_filter
+#!/bin/bash
 echo "Starting logfile scan"
 for item in $(find /var/log/* -name '*.gz' | grep "*fail*"); do
 	echo "Found compressed log file: " $item
@@ -198,6 +201,7 @@ Read this, and make sense of it, this is how cron determines time intervals. To 
 ---
 #### Bonus level!
 ```bash
+# save this file as my_lockdown
 #!/bin/bash
 for item in $(find /etc/* -name '*.conf'); do
        echo "Selecting $($item) for immutable flags!"
@@ -210,9 +214,12 @@ $passwd_lock
 echo "Done"
 ```
 
-This part is important. This will lock your system down from any and all unauthorized modifications.
+This part is important. This will lock your system down from any and all unauthorized modifications. Because every file will be immutable, in other words, it cannot be changed at least not by the root user or the system. Be very aware this will cause some installs to fail, as some programs rely on a non-privileged user to exist, so the programs can run under a non 0 UID. If some installs fail, run this command `chattr -i` and the full directory where the file exists, Example would be:
+ - `chattr -i /etc/passwd`
+
+
 
 
 #### Conclusion!
 
-I hope you enjoyed this as much as I enjoyed writing it. Please feel free to share this as far as possible, and as always, give the crew of Freedom45 a shout please!
+I hope you enjoyed this as much as I enjoyed writing it. Please feel free to share this as far as possible, and as always, give the crew of Freedom45 a shout please! I hope after reading this, you as a user will take the topic of security a bit differently. With this guide in hand, we as the users can take the power these major companies have over our data, and who we are, back. 
