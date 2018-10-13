@@ -1,4 +1,5 @@
-Welcome to the Tutorials wiki!
+# Woohoo! You made it!
+Welcome to the Tutorials wiki! Now wipe that sweat off of your brow, and buckle up buttercup, its about to get technical.
 
 
 # Break down:
