@@ -141,9 +141,8 @@ Added point of security, these scripts:
 
 ```bash
 #!/bin/bash
-#!/bin/bash
-$tou= $(touch ~/curious_ip; chmod +600 ~/curious_ip) #figure out a way to execute this pragmatically, not more than 1
-$touc= $(touch ~/white_list; chmod +600 ~/white_list) #figure out a way to execute this pragmatically, not more than 1
+$tou= $(touch ~/curious_ip; chmod +600 ~/curious_ip)
+$touc= $(touch ~/white_list; chmod +600 ~/white_list)
 $scan= $(bash ~/ip_filter)
 echo "Creating curious_ip file in home directory!"
 $tou
