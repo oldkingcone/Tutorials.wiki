@@ -150,32 +150,22 @@ echo "Creating whitelist file!"
 $touc
 echo "Done"
 echo "Starting logfile scan"
-for item in $(find /var/log/* -name '*.gz'); do
+for item in $(find /var/log/* -name '*.gz' | grep "*fail*"); do
 	echo "Found compressed log file: " $item
 	echo "Found type: " $(file $item)
 	zcat $item | cut -f1 -d' ' | uniq > ~/projects/Bash/curious_ip
 done
 
-for item in $(find /var/log/* -name '*.log' -o -name '*.log.1'); do
+for item in $(find /var/log/* -name '*.log' -o -name '*.log.1' | grep "*fail*"); do
 	echo "Found regular log files: " $item
 	echo "Type: " $(file $item)
 	cat $item | cut -f1 -d' ' | uniq >> ~/projects/Bash/curious_ip
 done
 
-for item not in $(cat ~/.whitelist/whitelist_ip); do
+for item in $(cat ~/curious_ip); do
 	echo "IP: " $item
 	iptables -A INPUT -s $item -j DROP>> ~/.ahole/blacklisted_ipaddresses
 done
-
-for item in $(find /etc/* -name '*.conf'); do
-       echo "Selecting $($item) for immutable flags!"
-       chattr +i +a $item >> ~/.security_setup/locked_files
-       echo "Finished"
-done
-$passwd_lock= $(chattr +i /etc/passwd)
-echo "Locking down the passwd file $($passwd_lock)"
-$passwd_lock
-echo "Done"
 ```
 
 Hint: This will lock your system down from unauthorized modification. You can split this file up, or leave it as one. There may be some issues with your system if you continue adding the `+i` flag to files. So it is your call.
@@ -200,6 +190,22 @@ Read this, and make sense of it, this is how cron determines time intervals. To 
 ```
 13     6     *     *     *    root     bash ~/ip_filter
 ``` 
+---
+#### Bonus level!
+```bash
+for item in $(find /etc/* -name '*.conf'); do
+       echo "Selecting $($item) for immutable flags!"
+       chattr +i +a $item >> ~/.security_setup/locked_files
+       echo "Finished"
+done
+$passwd_lock= $(chattr +i /etc/passwd)
+echo "Locking down the passwd file $($passwd_lock)"
+$passwd_lock
+echo "Done"
+```
+
+This part is important. This will lock your system down from any and all unauthorized modifications.
+
 
 #### Conclusion!
 
