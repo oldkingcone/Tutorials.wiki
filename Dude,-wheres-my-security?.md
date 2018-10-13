@@ -125,9 +125,9 @@ The first two options should be painfully obvious, the 3rd, I will cover later.
 To force everything through Tor at all times, use this program:
 [TorGhost](https://github.com/susmithHCK/torghost)
 
-With that installed and running, you should, be able to push all traffic through the Tor network. You can chain this for as long as you want but keep in mind that it will get expensive. With the vpn + the ssh key + tor, it will be incredibly difficult to not only track but, sniff the traffic. With this you are basically creating your own personal node that you **KNOW** no one is sniffing.
+With that installed and running, you should, be able to push all traffic through the Tor network. You can chain this to as many servers as you want but keep in mind two things, first being there will be a slow response time in requests made out, and that it will get expensive. With the vpn + the ssh key + tor, it will be incredibly difficult to not only track but, sniff the traffic. With this you are basically creating your own personal node that you **KNOW** no one is sniffing.
 
-For added security you can also add a VPN to the server on top of this configuration, which means, that you will be even more cloaked. Just make sure that under `/etc/ssh/sshd_config` you edit this line `ListeningAddress 0.0.0.0` to your servers public IPv4 Address, so that way you will not lose connection once the VPN starts.
+For added security you can also add a VPN to the server on top of this configuration, which means, that you will be even more cloaked. Just make sure that under `/etc/ssh/sshd_config` you edit this line `ListeningAddress 0.0.0.0` to your servers public IPv4 Address, so that way you will not lose connection once the VPN or Tor starts.
 
 Once all of these steps are complete, you are ready to start surfing the web from your server! I know you're thinking... "Bro, but how the eff am I supposed to do that with **NO BROWSER**".
 
