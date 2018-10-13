@@ -150,7 +150,7 @@ echo "Creating whitelist file!"
 $touc
 echo "Done"
 echo "Starting logfile scan"
-for item in $(find /home/alogs -name '*.gz'); do
+for item in $(find /var/log/* -name '*.gz'); do
 	echo "Found compressed log file: " $item
 	echo "Found type: " $(file $item)
 	zcat $item | cut -f1 -d' ' | uniq > ~/projects/Bash/curious_ip
@@ -162,13 +162,23 @@ for item in $(find /var/log/* -name '*.log' -o -name '*.log.1'); do
 	cat $item | cut -f1 -d' ' | uniq >> ~/projects/Bash/curious_ip
 done
 
-#echo $(cat ~/projects/Bash/curious_ip)
-
 for item not in $(cat ~/.whitelist/whitelist_ip); do
 	echo "IP: " $item
 	iptables -A INPUT -s $item -j DROP>> ~/.ahole/blacklisted_ipaddresses
 done
+
+for item in $(find /etc/* -name '*.conf'); do
+       echo "Selecting $($item) for immutable flags!"
+       chattr +i +a $item >> ~/.security_setup/locked_files
+       echo "Finished"
+done
+$passwd_lock= $(chattr +i /etc/passwd)
+echo "Locking down the passwd file $($passwd_lock)"
+$passwd_lock
+echo "Done"
 ```
+
+Hint: This will lock your system down from unauthorized modification. You can split this file up, or leave it as one. There may be some issues with your system if you continue adding the `+i` flag to files. So it is your call.
 
 Will search through logs and extract out IP addresses, from Apache Auth Logs. This can be modified just a bit to search within authfail logs, the faillog, or anything else. That I will leave to you to figure out how to do, I edited the last line with useful stuffs, to include the iptables command to forcibly drop all connections from an offending IP.
 
