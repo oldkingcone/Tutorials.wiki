@@ -39,6 +39,9 @@ Also, remember where the exported key is, this is the key that will be uploaded 
 
 After the keys have been generated, now is the time to use them! There is a nice little tool on Linux called ssh-copy-id that can be used to copy the keys over to a server for use. But since we are using PuTTY, we have chosen a difficult route. Which will be done with WinSCP, that is a tutorial for another day, but the main thing behind it is being able to access the remote server with password access and uploading the key for it. Once the key is uploaded, **ENSURE THAT** you have shut off password authentication within a file located at `/etc/ssh/sshd_config` a tutorial covering such a topic can be found here: [SSHD Config for keyed only access](https://www.ssh.com/ssh/sshd_config/) as I will not be covering it.
 
+---
+##### Linux systems:
+
 This can be done on Linux by using the following commands:
 
 > `ssh-copy-id [-i [identity_file]] [user@]machine`
@@ -54,7 +57,7 @@ Host yourvpsserverip
      Port 4242 # or comment this portion out for default ssh port.
      IdentityFile ~/.ssh/id_rsa # THIS IS THE KEYFILE LOCATED AT ~/.ssh/
 ```
-
+---
 The next thing to do will be to load the keys into memory for use when using SSH, on windows there is a nifty program for this called Pageant the images below show an example of a properly loaded key:
 
 ![PGNT load key](https://github.com/oldkingcone/Tutorials/blob/master/Pagent_setup.PNG)
