@@ -46,12 +46,17 @@ This can be done on Linux by using the following commands:
 
 > `ssh-keygen -b 9548`
 
+The above command should explain itself, but if it does not. the `ssh-keygen` command tells the ssh subsystem(either OpenSSH or OpenSSL to generate a key file). The `-b` flag specifies a key strength to be used in `bits`, the higher the number the stronger the key.
+
 > `ssh-copy-id [-i [identity_file]] [user@]machine`
 
-This is pretty basic, it is telling the system to SSH into the remote host, and copy the RSA key onto the server, placing it inside of `~/.ssh/authorized_keys`. This is the most simple way to copy an ID over to a server.
+The above command is pretty basic, it is telling the system to SSH into the remote host(using a password to authenticate), and copy the RSA key onto the server, placing it inside of `~/.ssh/authorized_keys`. This is the most simple way to copy an ID over to a server.
 
 Once this is complete, edit your ssh_config(on your local system) file located in: `/etc/ssh/ssh_config` and append this above this line `Host *`:
+
 - `cd /etc/ssh/; ls | grep ssh_*`
+
+The above command is actually 3, `cd` or change directory into `/etc/ssh/`, then list contents of the directory `ls` putting the output of the list contents command into `grep` a handy search command that can search with regular expressions, searching for `ssh_*` anything with ssh and underscore at the beginning of the file name.
 
 ```config
 Host yourvpsserverip
@@ -60,6 +65,16 @@ Host yourvpsserverip
      Port 4242 # or comment this portion out for default ssh port.
      IdentityFile ~/.ssh/id_rsa # THIS IS THE KEYFILE LOCATED AT ~/.ssh/
 ```
+
+The reason for placing this inside that file, is with most Linux config files, the first match is the winner, now that works in a double edged sword fashion. That means it will iterate through the list trying every thing(if set up wrong) and accidentally sharing your keys with the world! So, set this up carefully.
+
+Finally, to test that it is working properly.
+
+- `ssh yourusername@yourserverIP -vv`
+
+The `-vv` switch, tells ssh to display debug information to the terminal, so you can diagnose what is happening and when.
+
+Ta'da you have set up your *nix system to use keys with the proper host! 
 ---
 The next thing to do will be to load the keys into memory for use when using SSH, on windows there is a nifty program for this called Pageant the images below show an example of a properly loaded key:
 
