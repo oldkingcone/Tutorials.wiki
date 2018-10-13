@@ -75,6 +75,8 @@ Finally, to test that it is working properly.
 The `-vv` switch, tells ssh to display debug information to the terminal, so you can diagnose what is happening and when.
 
 Ta'da you have set up your *nix system to use keys with the proper host! 
+
+
 ---
 The next thing to do will be to load the keys into memory for use when using SSH, on windows there is a nifty program for this called Pageant the images below show an example of a properly loaded key:
 
