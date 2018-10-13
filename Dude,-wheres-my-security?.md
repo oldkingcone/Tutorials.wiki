@@ -48,7 +48,7 @@ This can be done on Linux by using the following commands:
 
 This is pretty basic, it is telling the system to SSH into the remote host, and copy the RSA key onto the server, placing it inside of `~/.ssh/authorized_keys`. This is the most simple way to copy an ID over to a server.
 
-Once this is complete, edit your ssh_config file located in: `/etc/ssh/ssh_config` to resemble this:
+Once this is complete, edit your ssh_config file located in: `/etc/ssh/ssh_config` and append this above this line `Host *`:
 
 ```config
 Host yourvpsserverip
