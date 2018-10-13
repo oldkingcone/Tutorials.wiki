@@ -133,6 +133,10 @@ Once all of these steps are complete, you are ready to start surfing the web fro
 
 This is where Lynx comes in, Lynx is a text based browser, there are no pretty images, or graphics and you will use the arrow keys to navigate around the website, it is lightweight, and not so easily exploited as things like, Internet Explorer, Firefox, or Chrome is, and it will not report your web browsing habbits to Google, Apple, or anywhere else. Enjoy true anonymity online my friends.
 
+To use Lynx, run this:
+
+- `torsocks lynx google.com`
+
 
 ----
 #### Ogres are like onions, and so shall my server be:
