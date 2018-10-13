@@ -4,7 +4,7 @@
 
 
 Under this tutorial, I will assume that you have a decent understanding of a few principles.
-- First being that you understand how Networking works, tongue twister. Shocking, but only low voltage.
+- First being that you understand how Networking works, what a tongue twister. Shocking topic I'm sure, but only low voltage.
 - That you understand how to configure a VPN(virtual private network) on your own system.
 - And lastly, that you have either Windows(most current version) or a Flavor of Linux installed.
 
