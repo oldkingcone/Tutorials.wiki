@@ -6,7 +6,7 @@ Welcome to the Tutorials wiki!
 #### Welcome!
 
 So you have come to the right place, here I will cover a few tutorials to help keep yourself safe online. Hopefully this tutorial is reaching you before you have an "Oh shit" moment, so read it, and try to follow along!
- - [Link #1]()
+ - [Dude, where's my security?](https://github.com/oldkingcone/Tutorials/wiki/Dude,-wheres-my-security%3F)
 
 #### Help?
 So, if you enjoyed this tutorial, please do feel free to spread the word, and as always give the crew at Freedom 45 a shout out.
