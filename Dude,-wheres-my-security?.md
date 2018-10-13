@@ -137,22 +137,31 @@ This is where Lynx comes in, Lynx is a text based browser, there are no pretty i
 ----
 #### Ogres are like onions, and so shall my server be:
 
-Added point of security, this script:
+Added point of security, these scripts:
+
 ```bash
+#!/bin/bash
 #!/bin/bash
 $tou= $(touch ~/curious_ip; chmod +600 ~/curious_ip) #figure out a way to execute this pragmatically, not more than 1
 $touc= $(touch ~/white_list; chmod +600 ~/white_list) #figure out a way to execute this pragmatically, not more than 1
+$scan= $(bash ~/ip_filter)
 echo "Creating curious_ip file in home directory!"
 $tou
 echo "Done"
 echo "Creating whitelist file!"
 $touc
 echo "Done"
+echo "Calling ip_filter script!"
+$scan 
+```
+
+
+```bash
 echo "Starting logfile scan"
 for item in $(find /var/log/* -name '*.gz' | grep "*fail*"); do
 	echo "Found compressed log file: " $item
 	echo "Found type: " $(file $item)
-	zcat $item | cut -f1 -d' ' | uniq > ~/curious_ip
+	zcat $item | cut -f1 -d' ' | uniq >> ~/curious_ip
 done
 
 for item in $(find /var/log/* -name '*.log' -o -name '*.log.1' | grep "*fail*"); do
@@ -194,8 +203,8 @@ Read this, and make sense of it, this is how cron determines time intervals. To 
 for item in $(find /etc/* -name '*.conf'); do
        echo "Selecting $($item) for immutable flags!"
        chattr +i +a $item >> ~/.security_setup/locked_files
-       echo "Finished"
 done
+echo "Finished"
 $passwd_lock= $(chattr +i /etc/passwd)
 echo "Locking down the passwd file $($passwd_lock)"
 $passwd_lock
