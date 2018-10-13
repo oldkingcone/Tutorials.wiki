@@ -57,7 +57,16 @@ Step 1:
 Assuming you followed the SSHD Config tutorial linked above, here are a few tips and tricks to use to further obfuscate yourself. You will need to navigate to the `etc` folder on the server, by using:
 - `cd /etc/`
 
+Then edit your `resolv.conf` file inside that directory.
+
+Added security tip!
+> `chattr +i /etc/resolv.conf`
+
+Try to guess what the above command does! Give up? It sets an immutable flag on the file, so that it cannot be altered in anyway by the system, or, the root user.
+
 Next you will need to enter this exactly as seen:
+> `nameserver 127.0.0.1`
+
 > `nameserver 1.1.1.1`
 
 > `nameserver 1.0.0.1`
