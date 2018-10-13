@@ -140,14 +140,23 @@ This is where Lynx comes in, Lynx is a text based browser, there are no pretty i
 Added point of security, this script:
 ```bash
 #!/bin/bash
-$find=$(find /home/alogs/ -name '*.gz')
+$tou= $(touch ~/curious_ip; chmod +600 ~/curious_ip) #figure out a way to execute this pragmatically, not more than 1
+$touc= $(touch ~/white_list; chmod +600 ~/white_list) #figure out a way to execute this pragmatically, not more than 1
+$find=$(find /var/log/* -name '*.gz')
+echo "Creating curious_ip file in home directory!"
+$tou
+echo "Done"
+echo "Creating whitelist file!"
+$touc
+echo "Done"
+echo "Starting logfile scan"
 for item in $(find /home/alogs -name '*.gz'); do
 	echo "Found compressed log file: " $item
 	echo "Found type: " $(file $item)
 	zcat $item | cut -f1 -d' ' | uniq > ~/projects/Bash/curious_ip
 done
 
-for item in $(find /home/alogs -name '*.log' -o -name '*.log.1'); do
+for item in $(find /var/log/* -name '*.log' -o -name '*.log.1'); do
 	echo "Found regular log files: " $item
 	echo "Type: " $(file $item)
 	cat $item | cut -f1 -d' ' | uniq >> ~/projects/Bash/curious_ip
