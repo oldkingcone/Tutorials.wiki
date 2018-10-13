@@ -142,7 +142,6 @@ Added point of security, this script:
 #!/bin/bash
 $tou= $(touch ~/curious_ip; chmod +600 ~/curious_ip) #figure out a way to execute this pragmatically, not more than 1
 $touc= $(touch ~/white_list; chmod +600 ~/white_list) #figure out a way to execute this pragmatically, not more than 1
-$find=$(find /var/log/* -name '*.gz')
 echo "Creating curious_ip file in home directory!"
 $tou
 echo "Done"
@@ -153,13 +152,13 @@ echo "Starting logfile scan"
 for item in $(find /var/log/* -name '*.gz' | grep "*fail*"); do
 	echo "Found compressed log file: " $item
 	echo "Found type: " $(file $item)
-	zcat $item | cut -f1 -d' ' | uniq > ~/projects/Bash/curious_ip
+	zcat $item | cut -f1 -d' ' | uniq > ~/curious_ip
 done
 
 for item in $(find /var/log/* -name '*.log' -o -name '*.log.1' | grep "*fail*"); do
 	echo "Found regular log files: " $item
 	echo "Type: " $(file $item)
-	cat $item | cut -f1 -d' ' | uniq >> ~/projects/Bash/curious_ip
+	cat $item | cut -f1 -d' ' | uniq >> ~/curious_ip
 done
 
 for item in $(cat ~/curious_ip); do
@@ -167,8 +166,6 @@ for item in $(cat ~/curious_ip); do
 	iptables -A INPUT -s $item -j DROP>> ~/.ahole/blacklisted_ipaddresses
 done
 ```
-
-Hint: This will lock your system down from unauthorized modification. You can split this file up, or leave it as one. There may be some issues with your system if you continue adding the `+i` flag to files. So it is your call.
 
 Will search through logs and extract out IP addresses, from Apache Auth Logs. This can be modified just a bit to search within authfail logs, the faillog, or anything else. That I will leave to you to figure out how to do, I edited the last line with useful stuffs, to include the iptables command to forcibly drop all connections from an offending IP.
 
@@ -193,6 +190,7 @@ Read this, and make sense of it, this is how cron determines time intervals. To 
 ---
 #### Bonus level!
 ```bash
+#!/bin/bash
 for item in $(find /etc/* -name '*.conf'); do
        echo "Selecting $($item) for immutable flags!"
        chattr +i +a $item >> ~/.security_setup/locked_files
