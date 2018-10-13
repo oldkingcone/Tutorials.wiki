@@ -44,6 +44,8 @@ After the keys have been generated, now is the time to use them! There is a nice
 
 This can be done on Linux by using the following commands:
 
+> `ssh-keygen -b 9548`
+
 > `ssh-copy-id [-i [identity_file]] [user@]machine`
 
 This is pretty basic, it is telling the system to SSH into the remote host, and copy the RSA key onto the server, placing it inside of `~/.ssh/authorized_keys`. This is the most simple way to copy an ID over to a server.
