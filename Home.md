@@ -13,7 +13,7 @@ First tutorial:
  - [Dude, where's my security?](https://github.com/oldkingcone/Tutorials/wiki/Dude,-wheres-my-security%3F)
 
 #### Help?
-So, if you enjoyed this tutorial, please do feel free to spread the word, and as always give the crew at Freedom 45 a shout out.
+So, if you enjoyed this tutorial, please do feel free to spread the word, and as always give the crew at [Freedom 45](freedom45llp.wordpress.com) a shout out.
 
 #### Additions!
 If you would like to see a topic covered here in detail, feel free to open up an issue with your suggestion. And I will attempt to create a tutorial in a timely manner.
