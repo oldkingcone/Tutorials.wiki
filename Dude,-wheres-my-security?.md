@@ -104,10 +104,9 @@ Then edit your `resolv.conf` file inside that directory. Using this command:
 
 Next you will need to enter this exactly as seen:
 ```
-   nameserver 127.0.0.1
+   search local
    nameserver 1.1.1.1
    nameserver 1.0.0.1
-   search local
 ```
 
 Added security tip!
