@@ -98,16 +98,15 @@ Step 1:
 Assuming you followed the SSHD Config tutorial linked above, here are a few tips and tricks to use to further obfuscate yourself. You will need to navigate to the `etc` folder on the server, by using:
 - `cd /etc/`
 
-Then edit your `resolv.conf` file inside that directory.
+Then edit your `resolv.conf` file inside that directory. Using this command: `nano /etc/resolv.conf`
 
 Next you will need to enter this exactly as seen:
-> `nameserver 127.0.0.1`
-
-> `nameserver 1.1.1.1`
-
-> `nameserver 1.0.0.1`
-
-> `search local`
+```
+   nameserver 127.0.0.1
+   nameserver 1.1.1.1
+   nameserver 1.0.0.1
+   search local
+```
 
 Added security tip!
 > `chattr +i /etc/resolv.conf`
