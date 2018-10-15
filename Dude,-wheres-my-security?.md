@@ -14,7 +14,7 @@ Now that, that is out of the way! Let us begin!
 Before any of this, enlist the services of a VPN (Virtual private network) of your choosing. And use it at all times before you connect to the server, **DO NOT EVEN CONSIDER CONNECTING WITHOUT A VPN ACTIVE**. Security first, and always. We need to focus on being layered, like an onion, or an Ogre.
 
 
-So, to begin, we will fire up an SSH(secured shell) client, and configure it properly. See the images below.
+So, to begin, we will fire up an SSH(secured shell) client to connect to our remote server or servers, and configure it properly. See the images below.
 
 ![Figure 1](https://github.com/oldkingcone/Tutorials/blob/master/Putty_Client.PNG)
 
