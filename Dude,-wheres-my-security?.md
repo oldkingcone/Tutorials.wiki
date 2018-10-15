@@ -41,7 +41,6 @@ After the keys have been generated, now is the time to use them! There is a nice
 
 ---
 ##### Linux systems:
-
 This can be done on Linux by using the following commands:
 
 > `ssh-keygen -b 9548`
