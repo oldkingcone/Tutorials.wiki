@@ -98,7 +98,9 @@ Step 1:
 Assuming you followed the SSHD Config tutorial linked above, here are a few tips and tricks to use to further obfuscate yourself. You will need to navigate to the `etc` folder on the server, by using:
 - `cd /etc/`
 
-Then edit your `resolv.conf` file inside that directory. Using this command: `nano /etc/resolv.conf`
+Then edit your `resolv.conf` file inside that directory. Using this command: 
+
+`sudo nano /etc/resolv.conf`
 
 Next you will need to enter this exactly as seen:
 ```
