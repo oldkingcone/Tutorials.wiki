@@ -154,6 +154,10 @@ echo "Done"
 echo "Creating whitelist file!"
 $touc
 echo "Done"
+echo "Backing up your Iptables configuration in this file: ~/iptables.bak"
+touch ~/iptables.bak
+echo "Hiding file so unprivileged users cannot view it."
+chmod +600 ~/iptables.bak
 echo "Calling ip_filter script!"
 $scan 
 ```
@@ -162,22 +166,13 @@ $scan
 ```bash
 # save this file as ip_filter
 #!/bin/bash
-echo "Starting logfile scan"
-for item in $(find /var/log/* -name '*.gz' | grep "*fail*"); do
-	echo "Found compressed log file: " $item
-	echo "Found type: " $(file $item)
-	zcat $item | cut -f1 -d' ' | uniq >> ~/curious_ip
-done
+echo "Starting auth.log scan"
+iptables-save > ~/iptables.bak # overwrite the previous backup, with all included banned IP addresses.
+iptables -F # this will clear out your IPtables config.
 
-for item in $(find /var/log/* -name '*.log' -o -name '*.log.1' | grep "*fail*"); do
-	echo "Found regular log files: " $item
-	echo "Type: " $(file $item)
-	cat $item | cut -f1 -d' ' | uniq >> ~/curious_ip
-done
-
-for item in $(cat ~/curious_ip); do
-	echo "IP: " $item
-	iptables -A INPUT -s $item -j DROP>> ~/.ahole/blacklisted_ipaddresses
+for item in $(cat /var/log/auth.log | grep Unable | cut -d " " -f10 | uniq); do
+    iptables -A INPUT -s $item -j DROP
+    echo "Banned : "$item" on "$(date)
 done
 ```
 
