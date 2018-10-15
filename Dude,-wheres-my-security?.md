@@ -110,7 +110,7 @@ Next you will need to enter this exactly as seen:
 ```
 
 Added security tip!
-> `chattr +i /etc/resolv.conf`
+> `sudo chattr +i /etc/resolv.conf`
 
 Try to guess what the above command does! Give up? It sets an immutable flag on the file, so that it cannot be altered in anyway by the system, or, the root user.
 
@@ -135,7 +135,7 @@ This is where Lynx comes in, Lynx is a text based browser, there are no pretty i
 
 To use Lynx, run this:
 
-- `torsocks lynx google.com`
+- `torsocks lynx doileak.com`
 
 
 ----
